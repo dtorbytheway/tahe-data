@@ -1,0 +1,215 @@
+{
+ "version": "2026-12-14",
+ "rate": {
+  "r30": 7.23,
+  "r15": 6.51,
+  "asOf": "2026-12-10",
+  "label": "Freddie Mac weekly average",
+  "note": "Survey assumes about 20 percent down and strong credit. Your quote can differ.",
+  "src": "https://www.freddiemac.com/pmms"
+ },
+ "limits": {
+  "conforming": 855400,
+  "conformingYear": 2027,
+  "conformingSrc": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027",
+  "fhaFloor": 556010,
+  "fhaYear": 2027,
+  "fhaSrc": "https://entp.hud.gov/idapp/html/hicostlook.cfm"
+ },
+ "fha": {
+  "ufmip": 1.75,
+  "annualOver95": 0.55,
+  "annualAtOrUnder95": 0.5,
+  "annualOver95High": 0.75,
+  "annualAtOrUnder95High": 0.7,
+  "src": "https://hud.gov/press/press_releases_media_advisories/hud_no_23_041",
+  "dti": {
+   "standard": [
+    31,
+    43
+   ],
+   "stretch": [
+    40,
+    50
+   ]
+  },
+  "dtiSrc": "https://www.hud.gov/sites/documents/14-02ml.pdf"
+ },
+ "conv": {
+  "dti": {
+   "standard": 45,
+   "stretch": 50
+  },
+  "dtiSrc": "https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios",
+  "minDownFirst": 3,
+  "minDownOther": 5,
+  "minDownSrc": "https://singlefamily.fanniemae.com/originating-underwriting/mortgage-products/97-loan-value-options",
+  "mi": {
+   "cols": [
+    "760+",
+    "740",
+    "720",
+    "700",
+    "680",
+    "660",
+    "640",
+    "620"
+   ],
+   "rows": [
+    [
+     0.55,
+     0.69,
+     0.76,
+     0.9,
+     1.2,
+     1.65,
+     1.8,
+     1.95
+    ],
+    [
+     0.37,
+     0.44,
+     0.52,
+     0.6,
+     0.74,
+     1.05,
+     1.15,
+     1.3
+    ],
+    [
+     0.25,
+     0.29,
+     0.35,
+     0.41,
+     0.5,
+     0.72,
+     0.8,
+     0.9
+    ],
+    [
+     0.18,
+     0.19,
+     0.22,
+     0.24,
+     0.27,
+     0.35,
+     0.39,
+     0.41
+    ]
+   ],
+   "label": "MGIC published monthly rate card, effective Dec 4, 2017",
+   "src": "https://www.mgic.com/-/media/mi/rates/rate-cards/71-61286-rate-card-cu-bpmi-monthly.pdf?v=1"
+  },
+  "miEndSrc": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/"
+ },
+ "va": {
+  "feeFirst": [
+   2.15,
+   1.5,
+   1.25
+  ],
+  "feeLater": [
+   3.3,
+   1.5,
+   1.25
+  ],
+  "feeSrc": "https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/",
+  "dti": 41,
+  "residualSouth": [
+   441,
+   738,
+   889,
+   1003,
+   1039,
+   1119,
+   1199
+  ],
+  "residualSrc": "https://www.ecfr.gov/current/title-38/chapter-I/part-36/subpart-B/section-36.4340"
+ },
+ "georgia": {
+  "assessment": 0.4,
+  "assessmentSrc": "https://dor.georgia.gov/property-tax-millage-rates",
+  "millsYear": 2025,
+  "millsSrc": "https://dor.georgia.gov/document/document/2025-property-tax-administration-annual-report/download",
+  "counties": {
+   "13057": [
+    "Cherokee",
+    5.153,
+    16.45
+   ],
+   "13063": [
+    "Clayton",
+    14.552,
+    19.6
+   ],
+   "13067": [
+    "Cobb",
+    8.46,
+    18.7
+   ],
+   "13089": [
+    "DeKalb",
+    11.638,
+    22.78
+   ],
+   "13097": [
+    "Douglas",
+    12.063,
+    18.85
+   ],
+   "13113": [
+    "Fayette",
+    3.763,
+    19.6
+   ],
+   "13117": [
+    "Forsyth",
+    4.791,
+    15.208
+   ],
+   "13121": [
+    "Fulton",
+    8.87,
+    17.08
+   ],
+   "13135": [
+    "Gwinnett",
+    6.95,
+    18.7
+   ],
+   "13151": [
+    "Henry",
+    7.042,
+    19.8
+   ],
+   "13247": [
+    "Rockdale",
+    18.282,
+    20.0
+   ]
+  },
+  "intangiblePer500": 1.5,
+  "intangibleCap": 25000,
+  "intangibleSrc": "https://rules.sos.ga.gov/gac/560-11-8"
+ },
+ "insurance": {
+  "per300k": 1954,
+  "label": "Average Georgia premium for a $300,000 home",
+  "src": "https://www.insurancejournal.com/news/southeast/2025/06/09/826701.htm"
+ },
+ "gaDream": {
+  "pct": 5,
+  "cap": 10000,
+  "pctPen": 6,
+  "capPen": 12500,
+  "priceCap": 625000,
+  "incomeSmall": 137555,
+  "incomeLarge": 158188,
+  "asOf": "2026-07-08",
+  "src": "https://dca.georgia.gov/node/3776"
+ },
+ "acs": {
+  "url": "https://P3ePLMYs2RVChkJx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Population_and_Housing_Basics_View_Boundaries/FeatureServer/1",
+  "src": "https://www.arcgis.com/home/item.html?q=ACS%20Population%20and%20Housing%20Basics"
+ }
+}
