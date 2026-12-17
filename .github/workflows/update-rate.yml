@@ -1,0 +1,54 @@
+name: Update mortgage rate
+
+on:
+  schedule:
+    - cron: '30 18 * * 4'   # Thursdays, after Freddie Mac posts its weekly rate (noon ET)
+    - cron: '30 14 * * 5'   # Friday morning retry in case the Thursday data was late
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull the latest Freddie Mac weekly average
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          (async () => {
+            const res = await fetch('https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US,MORTGAGE15US');
+            if (!res.ok) throw new Error('Rate source returned ' + res.status);
+            const rows = (await res.text()).trim().split(/\r?\n/).slice(1).map(l => l.split(','));
+            let r30 = null, r15 = null, asOf = null;
+            for (let i = rows.length - 1; i >= 0; i--) {
+              const [d, a, b] = rows[i];
+              const x = parseFloat(a), y = parseFloat(b);
+              if (r30 === null && !isNaN(x)) { r30 = x; asOf = d; }
+              if (r15 === null && !isNaN(y)) r15 = y;
+              if (r30 !== null && r15 !== null) break;
+            }
+            if (!(r30 > 1 && r30 < 20) || !(r15 > 1 && r15 < 20) || !/^\d{4}-\d{2}-\d{2}$/.test(asOf || '')) {
+              throw new Error('Unexpected rate data: ' + JSON.stringify({ r30, r15, asOf }));
+            }
+            const j = JSON.parse(fs.readFileSync('tahe-data.json', 'utf8'));
+            if (j.rate.asOf >= asOf) { console.log('Already current as of ' + j.rate.asOf); return; }
+            j.rate.r30 = r30;
+            j.rate.r15 = r15;
+            j.rate.asOf = asOf;
+            j.version = new Date().toISOString().slice(0, 10);
+            fs.writeFileSync('tahe-data.json', JSON.stringify(j, null, 1));
+            console.log('Updated to ' + r30 + ' (30 yr) and ' + r15 + ' (15 yr), week of ' + asOf);
+          })().catch(e => { console.error(e); process.exit(1); });
+          EOF
+
+      - name: Save the update
+        run: |
+          if git diff --quiet; then echo "No change this week"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update mortgage rate to the latest Freddie Mac weekly average"
+          git push
