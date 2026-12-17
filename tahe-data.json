@@ -1,9 +1,9 @@
 {
- "version": "2026-12-14",
+ "version": "2026-12-17",
  "rate": {
-  "r30": 7.23,
-  "r15": 6.51,
-  "asOf": "2026-12-10",
+  "r30": 7.15,
+  "r15": 6.55,
+  "asOf": "2026-12-17",
   "label": "Freddie Mac weekly average",
   "note": "Survey assumes about 20 percent down and strong credit. Your quote can differ.",
   "src": "https://www.freddiemac.com/pmms"
